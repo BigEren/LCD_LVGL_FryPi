@@ -85,7 +85,7 @@ Page_t Page_Power = {ui_PowerPage_screen_init, ui_PowerPage_screen_deinit, &ui_P
 /*========================= private timer ========================*/
 static void HomePage_timer_cb(lv_timer_t * timer)
 {
-    uint8_t value_strbuf[10];
+    uint8_t value_strbuf[16];
     if (Page_Get_NowPage()->page_obj != &ui_HomePage)
     {
         return;
@@ -100,7 +100,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
     if (ui_TimeMinuteValue != nowdateTime.Minute)
     {
         ui_TimeMinuteValue = nowdateTime.Minute;
-        sprintf(value_strbuf, "%02d", ui_TimeMinuteValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%02d", ui_TimeMinuteValue);
         lv_label_set_text(ui_TimeMinuteLabel, value_strbuf);
     }
 
@@ -108,7 +108,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
     if (ui_TimeHourValue != nowdateTime.Hour)
     {
         ui_TimeHourValue = nowdateTime.Hour;
-        sprintf(value_strbuf, "%02d", ui_TimeHourValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%02d", ui_TimeHourValue);
         lv_label_set_text(ui_TimeHourLabel, value_strbuf);
     }
 
@@ -117,7 +117,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
     {
         ui_DateDayValue = nowdateTime.Date;
         ui_DateWeekdayValue = nowdateTime.WeekDay;
-        sprintf(value_strbuf, "%02d-%02d", ui_DateMonthValue, ui_DateDayValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%02d-%02d", ui_DateMonthValue, ui_DateDayValue);
         lv_label_set_text(ui_DateLabel, value_strbuf);
         lv_label_set_text(ui_DayLabel, ui_Days[ui_DateWeekdayValue - 1]);
     }
@@ -127,7 +127,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
         ui_DateMonthValue = nowdateTime.Month;
         ui_DateDayValue = nowdateTime.Date;
         ui_DateWeekdayValue = nowdateTime.WeekDay;
-        sprintf(value_strbuf, "%02d-%02d", ui_DateMonthValue, ui_DateDayValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%02d-%02d", ui_DateMonthValue, ui_DateDayValue);
         lv_label_set_text(ui_DateLabel, value_strbuf);
         lv_label_set_text(ui_DayLabel, ui_Days[ui_DateWeekdayValue - 1]);
     }
@@ -138,7 +138,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
     if (ui_StepNumValue != HWInterface.IMU.Steps)
     {
         ui_StepNumValue = HWInterface.IMU.Steps;
-        sprintf(value_strbuf, "%d", ui_StepNumValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%d", ui_StepNumValue);
         lv_label_set_text(ui_StepNumLabel, value_strbuf);
     }
 
@@ -147,7 +147,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
     {
         ui_HomePageTempValue = (int8_t)HWInterface.GY39.data.temp;
         lv_arc_set_value(ui_TempArc, ui_HomePageTempValue);
-        sprintf(value_strbuf, "%d", ui_HomePageTempValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%d", ui_HomePageTempValue);
         lv_label_set_text(ui_TempNumLabel, value_strbuf);
     }
 
@@ -156,7 +156,7 @@ static void HomePage_timer_cb(lv_timer_t * timer)
     {
         ui_HomePageHumiValue = (int8_t)HWInterface.GY39.data.hum;
         lv_arc_set_value(ui_HumiArc, ui_HomePageHumiValue);
-        sprintf(value_strbuf, "%d", ui_HomePageHumiValue);
+        snprintf(value_strbuf, sizeof(value_strbuf), "%d", ui_HomePageHumiValue);
         lv_label_set_text(ui_HumiNumLabel, value_strbuf);
     }
 }

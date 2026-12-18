@@ -9,12 +9,11 @@ lv_obj_t * ui_ApplyLabel;
 lv_obj_t * ui_CancelPanel;
 lv_obj_t * ui_CancelLabel;
 
-#define SCRROLL_Y 75
-
 void ui_mbox_close(void)
 {
     lv_obj_del(ui_mboxPanel);
-    lv_obj_add_flag(lv_scr_act(), LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(lv_scr_act(), LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_add_flag(lv_scr_act(), LV_OBJ_FLAG_CLICKABLE);      /// Flags
 }
 
 void ui_mbox1_event_cb(lv_event_t * e)
@@ -42,6 +41,7 @@ void ui_mbox2_event_cb(lv_event_t * e)
 void ui_mbox_create(uint8_t * text)
 {
     lv_obj_clear_flag(lv_scr_act(), LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_clear_flag(lv_scr_act(), LV_OBJ_FLAG_CLICKABLE);      /// Flags
 
     ui_mboxPanel = lv_obj_create(lv_scr_act());
     lv_obj_set_width(ui_mboxPanel, 200);

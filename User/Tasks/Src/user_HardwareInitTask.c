@@ -142,6 +142,10 @@ void user_HardwareInitTask(void *argument)
             num--;
             HWInterface.IMU.ConnectionError = !HWInterface.IMU.Init();
         }
+        if (!HWInterface.IMU.ConnectionError)
+        {
+            HWInterface.IMU.SetSteps(11451);
+        }
 
         num = 3;
         while (num && HWInterface.MAX30102.ConnectionError == true)

@@ -591,12 +591,13 @@ bool MPU_isHorizontal(void)
     //     return true;
     // }
 	// return false;
+    
     MPU_Attitude_t attitude;
     if (MPU_DMP_Get_Angles(&attitude) == false)
     {
         return false;
     }
-    if (attitude.roll <= 2.0 && attitude.roll >= -2.0 && attitude.pitch <= 2.0 && attitude.pitch >= -2.0)
+    if (attitude.roll <= 6.0 && attitude.roll >= -6.0 && attitude.pitch <= 6.0 && attitude.pitch >= -6.0)
     {
         return true;
     }

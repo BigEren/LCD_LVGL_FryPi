@@ -42,7 +42,7 @@ void MPUCheckTask(void *argument)
                     {
                         // 处于这几个页面放腕sleep
                         uint8_t Stopstr;
-                        //osMessageQueuePut(Stop_MessageQueue, &Stopstr, 0, 1);
+                        osMessageQueuePut(Stop_MessageQueue, &Stopstr, 0, 1);
                     }
                 }
                 HWInterface.IMU.wrist_state = WRIST_DOWN;
